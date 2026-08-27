@@ -1,14 +1,16 @@
+# ความแตกต่างระหว่าง StatelessWidget และ Stateful Widget ใน Flutter
+
 ---
 
 ## 1. ความแตกต่างระหว่าง StatelessWidget และ StatefulWidget
 
-### ในเชิงทฤษฎี (Theoretical Concept)
-* **StatelessWidget:** เป็น Widget ที่ **ไม่มีสถานะภายใน (Immutable)** เมื่อถูกสร้างขึ้นแล้วจะถูก Render เพียงครั้งเดียว รูปลักษณ์และข้อมูลจะคงที่ไม่เปลี่ยนแปลงตลอดอายุการใช้งาน เว้นแต่ Parent Widget จะทำการ Rebuild และส่งข้อมูลใหม่เข้ามาผ่าน Constructor มีประสิทธิภาพสูงเนื่องจากไม่ต้องบริหารจัดการ State
-* **StatefulWidget:** เป็น Widget ที่ **มีสถานะภายใน (Mutable)** ประกอบด้วย 2 ส่วนหลักคือ `StatefulWidget Class` และ `State Class` สามารถเปลี่ยนแปลงรูปลักษณ์และข้อมูลภายในตัวเองได้ตลอดเวลาเมื่อมีการโต้ตอบจากผู้ใช้หรือมีข้อมูลใหม่เข้ามา ผ่านการเรียกใช้ method `setState()`
+###  ในเชิงทฤษฎี (Theoretical Concept)
+- **StatelessWidget:** เป็น Widget ที่ **ไม่มีสถานะภายใน (Immutable)** เมื่อถูกสร้างขึ้นแล้วจะถูก Render เพียงครั้งเดียว รูปลักษณ์และข้อมูลจะคงที่ไม่เปลี่ยนแปลงตลอดอายุการใช้งาน เว้นแต่ Parent Widget จะทำการ Rebuild และส่งข้อมูลใหม่เข้ามาผ่าน Constructor มีประสิทธิภาพสูงเนื่องจากไม่ต้องบริหารจัดการ State
+- **StatefulWidget:** เป็น Widget ที่ **มีสถานะภายใน (Mutable)** ประกอบด้วย 2 ส่วนหลักคือ `StatefulWidget Class` และ `State Class` สามารถเปลี่ยนแปลงรูปลักษณ์และข้อมูลภายในตัวเองได้ตลอดเวลาเมื่อมีการโต้ตอบจากผู้ใช้หรือมีข้อมูลใหม่เข้ามา ผ่านการเรียกใช้ method `setState()`
 
-### จากตัวอย่างในโค้ดของโปรเจกต์ (Code Implementation)
-* **`StaticInfoCard` (StatelessWidget):** ทำหน้าที่แสดงข้อความคงที่ (Static UI) เช่น หัวข้อและคำอธิบายข้อมูลทั่วไป แม้ว่าในแอปพลิเคชันจะมีการกดปุ่มเพิ่มค่า Counter แต่ตัว `StaticInfoCard` จะไม่มีการ Rebuild ใหม่ และยังคงแสดงผลเหมือนเดิมทุกประการ
-* **`CounterWidget` (StatefulWidget):** ทำหน้าที่เก็บตัวแปร `_counter` ไว้ใน State Class เมื่อผู้ใช้กดปุ่ม "Increment Counter" ตัว Widget จะเรียกคำสั่ง `setState()` เพื่อเพิ่มค่า `_counter` ส่งผลให้เฉพาะส่วน UI ของตัวเลข Counter ถูก Rebuild และอัปเดตแสดงผลค่าใหม่บนหน้าจอทันที
+###  จากตัวอย่างในโค้ดของโปรเจกต์ (Code Implementation)
+- **`StaticInfoCard` (StatelessWidget):** ทำหน้าที่แสดงข้อความคงที่ (Static UI) เช่น หัวข้อและคำอธิบายข้อมูลทั่วไป แม้ว่าในแอปพลิเคชันจะมีการกดปุ่มเพิ่มค่า Counter แต่ตัว `StaticInfoCard` จะไม่มีการ Rebuild ใหม่ และยังคงแสดงผลเหมือนเดิมทุกประการ
+- **`CounterWidget` (StatefulWidget):** ทำหน้าที่เก็บตัวแปร `_counter` ไว้ใน State Class เมื่อผู้ใช้กดปุ่ม "Increment Counter" ตัว Widget จะเรียกคำสั่ง `setState()` เพื่อเพิ่มค่า `_counter` ส่งผลให้เฉพาะส่วน UI ของตัวเลข Counter ถูก Rebuild และอัปเดตแสดงผลค่าใหม่บนหน้าจอทันที
 
 ---
 
